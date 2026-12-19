@@ -1,0 +1,9 @@
+node_modules/
+tuntun.db
+tuntun.db-wal
+tuntun.db-shm
+tuntun-data.xlsx
+api-key.txt
+*.log
+.DS_Store
+Thumbs.db
