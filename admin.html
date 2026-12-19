@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豚豚互助 · 管理后台</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">
+    <span class="logo-mark">豚</span>
+    <div class="logo-text">豚豚互助<br><small>管理后台</small></div>
+  </div>
+  <nav>
+    <a class="nav-item active" data-tab="dashboard" href="#dashboard">📊 仪表盘</a>
+    <a class="nav-item" data-tab="orders" href="#orders">📦 订单管理</a>
+    <a class="nav-item" data-tab="chat" href="#chat">💬 聊天记录</a>
+    <a class="nav-item" data-tab="system" href="#system">⚙️ 系统状态</a>
+  </nav>
+  <div class="sidebar-foot">
+    <span class="storage-badge" id="storageBadge">💾 D:\tuntun-data.xlsx</span>
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- ======== 仪表盘 ======== -->
+  <section class="tab-panel active" id="tab-dashboard">
+    <h2>📊 仪表盘</h2>
+    <div class="stat-cards" id="statCards"></div>
+
+    <div class="card">
+      <div class="card-header">📋 最近订单（Top 10）<button class="btn-sm" onclick="refreshDash()">刷新</button></div>
+      <div class="card-body">
+        <table class="data-table" id="recentOrdersTable"><thead><tr><th>订单号</th><th>物品</th><th>状态</th><th>接单人</th><th>积分</th><th>时间</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 订单管理 ======== -->
+  <section class="tab-panel" id="tab-orders">
+    <h2>📦 订单管理</h2>
+    <div class="toolbar">
+      <button class="btn-primary btn-sm" onclick="openAddOrder()">+ 新增订单</button>
+      <input id="ordSearch" type="text" placeholder="搜索订单号/物品/发起人…" onkeydown="if(event.key==='Enter')loadOrders()">
+      <select id="ordStatusFilter" onchange="loadOrders()">
+        <option value="all">全部状态</option>
+        <option value="created">新建</option>
+        <option value="in_progress">进行中</option>
+        <option value="completed">已完成</option>
+        <option value="cancelled">已中止</option>
+        <option value="disputed">争议中</option>
+      </select>
+      <button class="btn-sm" onclick="loadOrders()">🔍 搜索</button>
+    </div>
+    <div class="card">
+      <div class="card-body" id="ordersTableWrap">
+        <table class="data-table">
+          <thead><tr><th>订单号</th><th>发起人</th><th>物品</th><th>送达</th><th>时限</th><th>积分</th><th>状态</th><th>接单人</th><th>时间</th><th>操作</th></tr></thead>
+          <tbody id="ordersTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 聊天记录 ======== -->
+  <section class="tab-panel" id="tab-chat">
+    <h2>💬 聊天记录</h2>
+    <div class="toolbar">
+      <select id="chatSessionFilter" onchange="loadChat()">
+        <option value="A">泡泡（A）</option>
+        <option value="B">小海（B）</option>
+        <option value="C">圆圆（C）</option>
+        <option value="D">闪电（D）</option>
+      </select>
+      <button class="btn-sm" onclick="loadChat()">🔍 刷新</button>
+      <button class="btn-sm btn-danger-outline" onclick="clearChat()">🗑 清空该豚豚聊天</button>
+    </div>
+    <div class="card">
+      <div class="card-body" id="chatTableWrap">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>角色</th><th>发送者</th><th>内容</th><th>类型</th><th>时间</th></tr></thead>
+          <tbody id="chatTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 系统状态 ======== -->
+  <section class="tab-panel" id="tab-system">
+    <h2>⚙️ 系统状态</h2>
+    <div class="card">
+      <div class="card-header">服务信息</div>
+      <div class="card-body" id="sysInfo">加载中…</div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-header">🧪 快速测试</div>
+      <div class="card-body">
+        <button class="btn-primary" onclick="testAddOrder()">添加测试订单到 Excel</button>
+        <button class="btn-outline" style="margin-left:8px" onclick="resetAll()">⚠ 清空全部数据</button>
+        <div id="testResult" style="margin-top:12px;font-size:13px"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======== 新增/编辑订单弹窗 ======== -->
+<div class="modal-mask hidden" id="orderModalMask">
+  <div class="modal-box">
+    <div class="modal-header"><span id="orderModalTitle">新增订单</span><button class="modal-close" onclick="closeOrderModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <label>订单号 <input id="fId" placeholder="TASK-1219-001"></label>
+        <label>发起人 <input id="fRequester" placeholder="林小满（主人A·虚构）"></label>
+        <label>物品 <input id="fItem" placeholder="牛肉面一份"></label>
+        <label>送达地点 <input id="fDropoff" placeholder="3号楼门口"></label>
+        <label>时限 <input id="fDeadline" placeholder="18:00 前"></label>
+        <label>跑腿费 <input id="fReward" type="number" value="8"></label>
+        <label>状态 <select id="fStatus"><option value="created">新建</option><option value="in_progress">进行中</option><option value="completed">已完成</option><option value="cancelled">已中止</option><option value="disputed">争议中</option></select></label>
+        <label>接单人 <input id="fWinner" placeholder="（可选）"></label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeOrderModal()">取消</button>
+      <button class="btn-primary" id="orderModalSave" onclick="saveOrder()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
