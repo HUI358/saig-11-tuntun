@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html data-page-node-id="Ue47xojvvgGoZiW3qAEVVG" lang="zh-CN"><head data-page-node-id="oNlBQ3X5cySqUMn2jXKCNy">
+<meta data-page-node-id="eVccETcMs2zwyDCGgwDAPc" charset="UTF-8">
+<meta data-page-node-id="cQGTtgTGignylSTbkO7DDV" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="cTgVpxJpSxsLyCpaetHXlj" data-pnid-children="taBdgQKZsPehtxzmiKyYZQ">豚豚互助 · A2A 全流程演示</title>
+<link data-page-node-id="oByI9vILzb5DYHpSvFbErU" rel="stylesheet" href="style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body data-page-node-id="1FS3XtaEAJxT2TaXvVJb6q">
+
+<!-- ============ 顶部合规声明 ============ -->
+<header data-page-node-id="5HHjxgVqtx7wBGjXiJzupQ" class="topbar">
+  <div data-page-node-id="ycslwDGsdYrRTpZkYC0i73" class="brand">
+    <span data-page-node-id="HvfkuFBFbMdEkJBH9LDkz3" class="brand-mark">豚</span>
+    <div data-page-node-id="pBbQ64uP0cCY4gfb0v9CWq">
+      <div data-page-node-id="Nep4nBEdi1HpVDqHWvCR2C" class="brand-title">豚豚互助 · A2A 协同演示</div>
+      
+    </div>
+  </div>
+  <div data-page-node-id="2q6Yp5JGiGczBCFDnKtK9W" class="compliance">
+    <span data-page-node-id="OHyBufcfIu38vAEebXjh0N" class="chip chip-local" id="engineChip" title="检测本地代理中…">○ 引擎检测中…</span>
+    <button class="chip chip-db" id="orderBoardBtn" title="查看已落库的送饭订单">📦 订单库 <span id="orderCountChip">0</span></button>
+    <button class="chip chip-neutral theme-toggle" id="themeToggleBtn" title="切换明暗主题">🌓 主题</button>
+    <span data-page-node-id="FpLZ4xNlKOBzm0ejK6mdpw" class="chip chip-neutral" id="clockChip">演示时间 --:--</span>
+  </div>
+</header>
+
+<!-- ============ 主工作区 ============ -->
+<main data-page-node-id="dIFCbFT55dV7AMrmkJA792" class="workspace">
+
+  <!-- 左栏：主人 A 对话 -->
+  <section data-page-node-id="ga6IuckcC3rhwHkcwNq4q1" class="panel panel-chat">
+    <div data-page-node-id="7wAABwaxeCmbpKwTlvtlsU" class="panel-head">
+      <span data-page-node-id="dd9CB6NbJMJzf19YS3TSdV" class="panel-title">我的豚豚 · 对话</span>
+      <span data-page-node-id="12f4afIKJHB6IHVz98JEBp" class="owner-tag">主人 A（虚构）</span>
+    </div>
+
+    <div data-page-node-id="y1ZaJphdzICqJ9wTovLQ8X" class="chat-scroll" id="chatScroll">
+      <div data-page-node-id="uFcoHVrmP3Qj5BFKtael2j" class="day-sep">今天 · 演示会话</div>
+      <!-- 对话消息由 JS 注入 -->
+      <div data-page-node-id="FFtt6BDQyXxc0fXmko9QFi" id="chatMessages"></div>
+    </div>
+
+    <div data-page-node-id="jyvaO16sdj94OkLFjDd1wB" class="composer">
+      <div data-page-node-id="bM4Drfw1lhFrTyDZVX2MC5" class="quick-prompts" id="quickPrompts">
+        <button data-page-node-id="jbDcGEoqDvbYlWIWnSduRj" class="qp" data-text="谁能帮我带份饭，要一份牛肉面，送到3号楼，6点前，我出8积分跑腿费">带饭求援</button>
+        <button data-page-node-id="uvb9HYMm7ezfcHqFmQWURk" class="qp" data-text="帮我找个人把我落在食堂的水杯取回来，5号楼，愿意给6积分">取物求援</button>
+      </div>
+      <div data-page-node-id="Zuyoxn4bfd5xjDGTgt7bqT" class="input-row">
+        <input data-page-node-id="GUj2lG3SBMn2iGKuVitXNu" id="userInput" type="text" autocomplete="off" placeholder="对豚豚说一句话，例如：谁能帮我带份饭…">
+        <button data-page-node-id="tY03pLgRYU0GMbxuua7K65" id="sendBtn" class="btn-primary">发送</button>
+      </div>
+      <div data-page-node-id="dtcbJ9CvcmxKF9y7PgzmSc" class="composer-hint">提示：点上方示例可一键填入。整个过程无需真实手机号、真实支付。</div>
+    </div>
+  </section>
+
+  <!-- 中栏：进度 + 任务卡 + 确认 -->
+  <section data-page-node-id="WdLCKhzh9YC6PEP2oJyMGZ" class="panel panel-flow">
+    <div data-page-node-id="nCyFZ2kEsCe5ApD0mzCQC3" class="panel-head">
+      <span data-page-node-id="BznVnAxwHpREOvE0xoNepv" class="panel-title">订单进度 · 主人随时可见</span>
+      <span data-page-node-id="ohyg9LhZ5KKKyVzlIXIaLG" class="status-pill" id="orderStatus">待发起</span>
+    </div>
+
+    <div data-page-node-id="kYiA1D9LXC7OOsloSeFVMt" class="flow-scroll">
+      <!-- 任务卡 -->
+      <div data-page-node-id="PHVIcrtNqtivKk6vV5OVw8" class="card task-card hidden" id="taskCard">
+        <div data-page-node-id="Aupie9thQLNehg9CPTvnoU" class="card-head">
+          <span data-page-node-id="tcwNDVS4g22z2HaqNdGbtU" class="card-title">任务卡</span>
+          <span data-page-node-id="NBaR7OScRkYbvpXmIKAHO0" class="task-id" id="taskId">TASK-…</span>
+        </div>
+        <div data-page-node-id="ua0xdFNNXwxwuzSR8Te0kr" class="task-grid" id="taskGrid"></div>
+      </div>
+
+      <!-- 进度时间线 -->
+      <div data-page-node-id="NNdEaW280f0nXuLtCCaB0y" class="timeline" id="timeline">
+        <div data-page-node-id="OeCAYTaNdO2BPlxjXI8Mva" class="timeline-empty">发起一句话后，这里会实时显示每一步进度与时间戳。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右栏：豚豚网络 + A2A 消息 -->
+  <section data-page-node-id="3RfUfOuHXb7hmv0UcoO64X" class="panel panel-net">
+    <div data-page-node-id="GvAMbmYGIKZmvlAeAzm8V7" class="panel-head">
+      <span data-page-node-id="48EErFDCr3jxdNvNSsToAB" class="panel-title">豚豚网络 · 同时在线</span>
+      <span data-page-node-id="xp2AzxEEbwoL9KvEngz6dz" class="online-count" id="onlineCount">0 在线</span>
+    </div>
+
+    <div data-page-node-id="EzEdznnNCDgu5ZlxxoUWFE" class="net-scroll">
+      <div data-page-node-id="aWfgq2y8Dl8Cz5pKa286Rq" class="agents" id="agents"></div>
+
+      <div data-page-node-id="3lcBGBPZfYQYFwPhdBNxdl" class="msg-head">
+        <span data-page-node-id="0mSYXh22E0CJPfWBFqNC8x" class="msg-title">A2A 消息流（JSON）</span>
+        <button data-page-node-id="OFnUVMdJn5XA6hR7KT0AJV" class="btn-ghost" id="toggleProtoBtn">查看协议</button>
+      </div>
+      <div data-page-node-id="NwFeUTEZ1zzrb1pzFwd4zD" class="msg-log" id="msgLog">
+        <div data-page-node-id="z48GbuEVYA9BlbMakisK2G" class="msg-empty">豚豚之间的协商消息会以协议 JSON 形式出现在这里。</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 主人确认弹窗 ============ -->
+<div data-page-node-id="dqCcRnJRULU3jFWCTTBBxE" class="modal-mask hidden" id="confirmMask">
+  <div data-page-node-id="4tpHiQgpfmqvYxhh2wCONB" class="modal">
+    <div data-page-node-id="G202EgPav1DtOJsz2kL0pY" class="modal-icon" id="confirmIcon">💬</div>
+    <div data-page-node-id="umNsUmAazjZ5VMTrjOdOqw" class="modal-kicker" id="confirmKicker">需要主人确认</div>
+    <h3 data-page-node-id="FVtFp5oRkw2oMpGI3E3kjF" class="modal-title" id="confirmTitle">确认决定</h3>
+    <p data-page-node-id="ZTjTeK9D9XnHETYZv3jzG2" class="modal-desc" id="confirmDesc"></p>
+    <div data-page-node-id="FoL2XQ2sSMk272WnNu5fMa" class="modal-choices">
+      <button data-page-node-id="Qiu8gg2q2Z7Ynqb0fcB7nZ" class="btn-primary" id="confirmAgree">同意</button>
+      <button data-page-node-id="caIB4wuDyEP7fAMNh6DbKF" class="btn-outline" id="confirmDeny">拒绝</button>
+    </div>
+    <div data-page-node-id="3rzHbMFttIvQgBeDSOHsx0" class="modal-foot">这一步涉及<b data-page-node-id="YeofDuPBq3lx7FWfjQxFF6">花钱 / 见面 / 透露位置</b>，按规则必须先问主人。</div>
+  </div>
+</div>
+
+<!-- ============ 协议文档抽屉 ============ -->
+<div data-page-node-id="mXswHIKBQpyGPT8ZAK2Fqg" class="drawer-mask hidden" id="protoMask">
+  <div data-page-node-id="IrLmpPKsDIpln2o7xRpR3B" class="drawer">
+    <div data-page-node-id="Q2HHxTcGC97NoyH1wbhxFy" class="drawer-head">
+      <span data-page-node-id="COZ8qaVJpsy8Wzu4aCsHrF">豚豚 A2A 消息协议 v1.0</span>
+      <button data-page-node-id="JY2P7UsDeotcwKMDbYM42e" class="btn-ghost" id="closeProtoBtn">关闭</button>
+    </div>
+    <div data-page-node-id="2D7C0vBrfcu0VudIjId36Z" class="drawer-body" id="protoBody"></div>
+  </div>
+</div>
+
+<!-- ============ 订单库抽屉（SQLite 持久化订单） ============ -->
+<div class="drawer-mask hidden" id="boardMask">
+  <div class="drawer drawer-wide">
+    <div class="drawer-head">
+      <span>📦 送饭订单库 · SQLite 持久化</span>
+      <button class="btn-ghost" id="closeBoardBtn">关闭</button>
+    </div>
+    <div class="drawer-body" id="boardBody">
+      <div class="board-stats" id="boardStats"></div>
+      <div class="board-filter">
+        <input id="boardSearch" type="text" placeholder="搜索订单号 / 物品 / 接单人…">
+        <select id="boardStatusFilter">
+          <option value="all">全部状态</option>
+          <option value="created">新建</option>
+          <option value="in_progress">进行中</option>
+          <option value="completed">已完成</option>
+          <option value="cancelled">已中止</option>
+          <option value="disputed">争议中</option>
+        </select>
+        <button class="btn-primary btn-sm" id="boardRefreshBtn">刷新</button>
+      </div>
+      <div id="boardList" class="board-list"></div>
+      <div id="boardDetail" class="board-detail hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 结算/结果浮层 ============ -->
+<div data-page-node-id="Y8RLYoFEzOzO30aXwQADuY" class="result-banner hidden" id="resultBanner">
+  <div data-page-node-id="VGtFj1KQ3yhcv0jkclF2gP" class="rb-title">订单完成 · 结果</div>
+  <div data-page-node-id="bk6HmhSlVW0pfHKepytain" class="rb-body" id="rbBody"></div>
+  <button data-page-node-id="vB0hIVE7ncn0BC0kOOa494" class="btn-primary" id="rbClose">收起</button>
+</div>
+
+<script data-page-node-id="msh6ZNKWmuAUyehx3Qx520" src="app.js"></script>
+
+
+</body></html>
