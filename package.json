@@ -1,0 +1,15 @@
+{
+  "name": "tuntun-a2a",
+  "version": "1.0.0",
+  "description": "豚豚互助 · A2A 全流程演示系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
